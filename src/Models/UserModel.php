@@ -12,6 +12,8 @@ class UserModel
 
     private string $password;
     private string $mail;
+    private string $role;
+
     private DateTime $CreatedAt;
     private ?DateTime $UpdatedAt;
     
@@ -69,5 +71,25 @@ class UserModel
     public function getDatemodf(): DateTime
     {
         return $this->UpdatedAt;
+    }
+
+    /**
+     * Get the value of role
+     */ 
+    public function getRole()
+    {
+        return $this->role;
+    }
+
+    /**
+     * Set the value of role
+     *
+     * @return  self
+     */ 
+    public function setRole($role)
+    {
+        $this->role = $role;
+
+        return $this;
     }
 }

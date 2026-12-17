@@ -3,10 +3,7 @@
 namespace App\Database;
 use PDO;
 use PDOException;
-$hostname = "localhost";
-$userName = "root";
-$dbname = "gestion_stock";
-$password = "";
+
 
 class Database 
 {

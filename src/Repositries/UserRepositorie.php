@@ -4,6 +4,7 @@ namespace App\Repositries;
 
 use App\Database\Database;
 use App\Models\UserModel;
+use App\Utils\Session;
 use DateTime;
 use PDO;
 
@@ -24,48 +25,51 @@ class UserRepositorie
         $user->setPrenom($data['prenom']);
         $user->setpassword($data['password']);
         $user->setMail($data['email']);
+        $user->setRole($data['role']);
         $user->setDatecre(new \DateTime($data['CreatedAt']));
-        $user->setDatemodif($data['UpdatedAt']?new \DateTime($data['UpdatedAt']):null);
+        $user->setDatemodif($data['UpdatedAt'] ? new \DateTime($data['UpdatedAt']) : null);
         return $user;
     }
     protected string $nomtable = 'users';
 
     public function create(UserModel $user): void
     {
-        $sql = "insert into {$this->nomtable} (nom,prenom,email,password,CreatedAt,UpdatedAt)values(:nom,:prenom,:email,:password,:CreatedAt,:UpdatedAt)";
-        $now=new DateTime();
+        $sql = "insert into {$this->nomtable} (nom,prenom,email,password,role,CreatedAt,UpdatedAt)values(:nom,:prenom,:email,:password,:role,:CreatedAt,:UpdatedAt)";
+        $now = new DateTime();
         $params = [
             ':nom' => $user->getNom(),
             ':prenom' => $user->getPrenom(),
             ':email' => $user->getMail(),
             ':password' => $user->getpassword(),
+            ':role'=>$user->getRole(),
             ':CreatedAt' => $now->format('Y-m-d H:i:s'),
             ':UpdatedAt' => null
         ];
+
         $stmt = $this->pdo->prepare($sql);
         $stmt->execute($params);
-
     }
     public function update(UserModel $user): void
     {
-        $sql = "update {$this->nomtable} set nom=:nom,mdp=:mdp,mail=:mail,datecre=:datecre,datemodif=:datemodif where id=:id";
+        $sql = "update {$this->nomtable} set nom=:nom,mdp=:mdp,mail=:mail,datecre=:datecre,datemodif=:datemodif,role=:role where id=:id";
         $params = [
+
             ':nom' => $user->getNom(),
             ':mdp' => $user->getpassword(),
             ':mail' => $user->getMail(),
+            ':role'=>$user->getRole(),
             ':datecre' => $user->getDatecre(),
             ':datemodif' => $user->getDatemodf(),
         ];
-        $stmt = $this->pdo;
-        $stmt->query($sql);
+        $stmt = $this->pdo->prepare($sql);
+        $stmt->execute($params);
     }
     public function findAll(): ?array
     {
         $sql = "select * from {$this->nomtable}";
-        $stmt = $this->pdo->prepare($sql);
-        $stmt->execute();
-        $result = $stmt->fetchAll();
-        return $result;
+        $stmt = $this->pdo->query($sql);
+        return $stmt->fetchAll();
+
     }
     public function findById(int $id): bool | array
     {
@@ -79,7 +83,7 @@ class UserRepositorie
     {
         $sql = "select * from {$this->nomtable} where email=:email";
         $stmt = $this->pdo->prepare($sql);
-        $params=['email'=>$mail];
+        $params = ['email' => $mail];
         $stmt->execute($params);
         $result = $stmt->fetch();
         return $result;
@@ -88,6 +92,6 @@ class UserRepositorie
     {
         $sql = "delete from {$this->nomtable} where id=:id";
         $stmt = $this->pdo->prepare($sql);
-        $stmt->execute([$id]);
+        $stmt->execute([':id'=>$id]);
     }
 }

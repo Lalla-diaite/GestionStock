@@ -9,7 +9,16 @@ class Session
         if (session_status() === PHP_SESSION_NONE) {
             session_start();
         }
-        session_regenerate_id();
+    }
+        public static function set(string $key, int $value)
+    {
+        session::start();
+        $_SESSION[$key] = $value;
+    }
+     public static function get(string $key, $default = null)
+    {
+        session::start();
+        return $_SESSION[$key] ?? $default;
     }
     public static function destroy()
     {
@@ -18,16 +27,18 @@ class Session
         session_unset();
         session_destroy();
     }
-    public static function set(string $key, int $value)
+
+    public static function setCategories(string $key, array $value)
     {
         session::start();
         $_SESSION[$key] = $value;
     }
-    public static function get(string $key, $default = null)
+    public static function setProduits(string $key, array $value)
     {
         session::start();
-        return $_SESSION[$key] ?? $default;
+        $_SESSION[$key] = $value;
     }
+   
     public static function remove(string $key)
     {
         session::start();

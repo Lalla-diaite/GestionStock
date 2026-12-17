@@ -35,6 +35,7 @@ class AuthController
         $users->setPrenom($_POST['prenom']);
         $users->setMail($_POST['email']);
         $users->setpassword($hash);
+        $users->setRole($_POST['role']);
         // var_dump($users);
         // die("c'est ici");
         if ($this->userRepositories->create($users)) {
@@ -75,5 +76,10 @@ class AuthController
     public function showLoginForm(): void
     {
         require __DIR__ . '/../../Views/login.php';
+    }
+
+    public function showProposForm(): void
+    {
+        require __DIR__ . '/../../Views/propos.php';
     }
 }

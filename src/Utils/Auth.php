@@ -25,7 +25,7 @@ class Auth
     }
     public static function login(UserModel $user): void
     {
-        Session::start();
+        // Session::start();
         Session::set('id', $user->getid());
         self::$currentuser = $user;
     }
